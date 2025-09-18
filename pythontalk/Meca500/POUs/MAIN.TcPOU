@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.14">
+  <POU Name="MAIN" Id="{9dc76083-7a58-478f-9dde-ce2eb3b698ba}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+VAR
+    bRun               : BOOL := FALSE; // Run Command
+	pin_length         : LREAL := 30; // Change Pin Length
+	wheel_radius       : LREAL := 11.7; // Change Wheel Radius
+	num_circles        : LREAL := 3; // Change amount of circles
+	circle_speed       : LREAL := 20; // Change circle speed
+	move_speed         : LREAL := 5000; // Change movement speed
+END_VAR
+
+
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// --- Command sending logic ---
+
+// Connect Command
+IF IO_Robot.bConnect THEN
+    IO_Robot.sPythonCmd := 'connect';
+    IO_Robot.bConnect := FALSE; //  Sets BOOL back to False
+END_IF
+
+// Connect Robot Command 
+IF IO_Robot.bConnectRobot THEN
+    IO_Robot.sPythonCmd := 'connect robot';
+    IO_Robot.bConnectRobot := FALSE;
+END_IF
+
+// Disconnect Command
+IF IO_Robot.bDisconnect THEN
+    IO_Robot.sPythonCmd := 'disconnect';
+    IO_Robot.bDisconnect := FALSE;
+END_IF
+
+// Disconnect Robot Command
+IF IO_Robot.bDisconnectRobot THEN
+    IO_Robot.sPythonCmd := 'disconnect robot';
+    IO_Robot.bDisconnectRobot := FALSE;
+END_IF
+
+// Clear Errors Command
+IF IO_Robot.bClearErrors THEN
+    IO_Robot.sPythonCmd := 'clear errors';
+    IO_Robot.bClearErrors := FALSE;
+END_IF
+
+// Activate Command
+IF IO_Robot.bActivate THEN
+    IO_Robot.sPythonCmd := 'activate';
+    IO_Robot.bActivate := FALSE;
+END_IF
+
+// Active and Home Command
+IF IO_Robot.bActivateAndHome THEN
+    IO_Robot.sPythonCmd := 'activate and home';
+    IO_Robot.bActivateAndHome := FALSE;
+END_IF
+
+// Deactive Command
+IF IO_Robot.bDeactivate THEN
+    IO_Robot.sPythonCmd := 'deactivate';
+    IO_Robot.bDeactivate := FALSE;
+END_IF
+
+// Resume Motion Command
+IF IO_Robot.bResumeMotion THEN
+    IO_Robot.sPythonCmd := 'resume motion';
+    IO_Robot.bResumeMotion := FALSE;
+END_IF
+
+// Move Linear Command
+IF IO_Robot.bMoveLin THEN
+    IO_Robot.sPythonCmd := 'moveLin';
+    IO_Robot.bMoveLin := FALSE;
+END_IF
+
+// Run Command
+IF IO_Robot.bRun THEN
+    IO_Robot.sPythonCmd := 'run';
+    IO_Robot.bRun := FALSE;
+END_IF
+
+// Pick Up Position Command
+IF IO_Robot.bPickupPosition THEN
+    IO_Robot.sPythonCmd := 'pickup position';
+    IO_Robot.bPickupPosition := FALSE;
+END_IF
+
+// Above Pick Up Position Command
+IF IO_Robot.bAbovePickupPos THEN
+    IO_Robot.sPythonCmd := 'above pickup position';
+    IO_Robot.bAbovePickupPos := FALSE;
+END_IF
+
+// Open Gripper Command
+IF IO_Robot.bOpenGripper THEN
+    IO_Robot.sPythonCmd := 'open gripper';
+    IO_Robot.bOpenGripper := FALSE;
+END_IF
+
+// Close Gripper Command
+IF IO_Robot.bCloseGripper THEN
+    IO_Robot.sPythonCmd := 'close gripper';
+    IO_Robot.bCloseGripper := FALSE;
+END_IF
+
+// Start Program Command
+IF IO_Robot.bStartProgram THEN
+    IO_Robot.sPythonCmd := CONCAT('start program ', IO_Robot.meca500_prog);
+    IO_Robot.bStartProgram := FALSE;
+END_IF]]></ST>
+    </Implementation>
+    <LineIds Name="MAIN">
+      <LineId Id="889" Count="5" />
+      <LineId Id="570" Count="0" />
+      <LineId Id="882" Count="0" />
+      <LineId Id="575" Count="3" />
+      <LineId Id="883" Count="5" />
+      <LineId Id="579" Count="0" />
+      <LineId Id="898" Count="0" />
+      <LineId Id="585" Count="4" />
+      <LineId Id="899" Count="0" />
+      <LineId Id="590" Count="4" />
+      <LineId Id="900" Count="0" />
+      <LineId Id="595" Count="4" />
+      <LineId Id="901" Count="0" />
+      <LineId Id="600" Count="4" />
+      <LineId Id="902" Count="0" />
+      <LineId Id="605" Count="4" />
+      <LineId Id="903" Count="0" />
+      <LineId Id="610" Count="4" />
+      <LineId Id="904" Count="0" />
+      <LineId Id="897" Count="0" />
+      <LineId Id="691" Count="1" />
+      <LineId Id="703" Count="3" />
+      <LineId Id="748" Count="0" />
+      <LineId Id="750" Count="0" />
+      <LineId Id="753" Count="0" />
+      <LineId Id="644" Count="0" />
+      <LineId Id="905" Count="0" />
+      <LineId Id="645" Count="4" />
+      <LineId Id="906" Count="0" />
+      <LineId Id="650" Count="4" />
+      <LineId Id="907" Count="0" />
+      <LineId Id="655" Count="4" />
+      <LineId Id="908" Count="0" />
+      <LineId Id="660" Count="4" />
+      <LineId Id="910" Count="0" />
+      <LineId Id="665" Count="3" />
+      <LineId Id="2" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

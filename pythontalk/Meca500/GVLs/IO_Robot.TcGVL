@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.14">
+  <GVL Name="IO_Robot" Id="{1266d329-3e0a-4e1d-bb57-2f59a34b901d}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	sPythonCmd : STRING(255);
+
+    // Command triggers
+    bConnectRobot      : BOOL := FALSE; // True: Connect to Robot
+    bDisconnectRobot   : BOOL := FALSE; // True: Discconect from Robot
+    bClearErrors       : BOOL := FALSE; // True: Clear Errors
+    bActivate          : BOOL := FALSE; // True: Activate Robot
+    bActivateAndHome   : BOOL := FALSE; // True: Activates and Homes Robot
+    bDeactivate        : BOOL := FALSE; // True: Deactivates Robot
+    bResumeMotion      : BOOL := FALSE; // True: Resume Motion
+    bPickupPosition    : BOOL := FALSE; // True: Moves to Pickup position
+    bAbovePickupPos    : BOOL := FALSE; // True: MOves above Pickup position
+    bOpenGripper       : BOOL := FALSE; // True: Opens Grippers 
+    bCloseGripper      : BOOL := FALSE; // True: Closes Grippers
+	bConnect		   : BOOL := FALSE; // OLD
+	bDisconnect		   : BOOL := FALSE; // OLD
+	
+
+    bMoveLin           : BOOL := FALSE;     // MoveLin Command
+	targetX 		   : LREAL := 0;
+	targetY            : LREAL := 0;
+	targetZ            : LREAL := 0;
+	targetRX           : LREAL := 0;
+	targetRY           : LREAL := 0;
+	targetRZ           : LREAL := 0;
+
+    bRun               : BOOL := FALSE; // Run Command
+	pin_length         : LREAL := 30; // Change Pin Length
+	wheel_radius       : LREAL := 11.7; // Change Wheel Radius
+	num_circles        : LREAL := 3; // Change amount of circles
+	circle_speed       : LREAL := 20; // Change circle speed
+	move_speed         : LREAL := 5000; // Change movement speed
+
+    bStartProgram      : BOOL := FALSE; // Start Program command 
+    meca500_prog       : STRING(100); // Set command value
+	
+	// --- Feedback variables (Python → PLC) ---
+    robot_connect                 : BOOL := FALSE;  // True if robot is connected
+    robot_activate                : BOOL := FALSE;  // True if robot is activated
+    robot_error                   : BOOL := FALSE;  // True if robot has error
+	robot_homed                   : BOOL := FALSE;  // True if robot is homed
+	robot_simMode                 : BOOL := FALSE;  // True if robot is in simulation
+	robot_paused                  : BOOL := FALSE; // True if robot is paused
+	robot_eob                     : BOOL := FALSE;  // True if robot is end of block
+	robot_gripper_open            : BOOL := FALSE;  // True if gripper is open
+	robot_gripper_closed          : BOOL := FALSE;  // True if gripper is closed
+	robot_gripper_target_reached  : BOOL := FALSE; // True if gripper target has been reached
+	robot_brakes				  : BOOL := FALSE;	// True if brakes are active
+	robot_error_code              : LREAL := 0.0;   // Error Code display
+	
+	//
+	py_heartbeat					: BOOL := FALSE; // Check communicate PLC <-> Python
+	// Robot's Coordinates
+    robot_x            : LREAL := 0.0;
+    robot_y            : LREAL := 0.0;
+    robot_z            : LREAL := 0.0;
+    robot_rx           : LREAL := 0.0;
+    robot_ry           : LREAL := 0.0;
+    robot_rz           : LREAL := 0.0;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>
